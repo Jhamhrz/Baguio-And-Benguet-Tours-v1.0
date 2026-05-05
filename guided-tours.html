@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guided Tours - Baguio and Benguet Tours</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .tour-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            align-items: stretch;
+        }
+        .tour-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 18px;
+            overflow: hidden;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .tour-image {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            display: block;
+        }
+        .tour-card > div:not(.tour-meta),
+        .tour-card > p,
+        .tour-card > a {
+            padding-left: 1.6rem;
+            padding-right: 1.6rem;
+        }
+        .tour-card > div:first-of-type {
+            padding-top: 1.6rem;
+        }
+        .tour-card > a {
+            padding-bottom: 1.6rem;
+        }
+        .tour-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.18);
+        }
+        .tour-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-top: 1rem;
+        }
+        .tour-description {
+            color: rgba(255, 255, 255, 0.88);
+            line-height: 1.6;
+            margin-top: 0.75rem;
+            flex: 1;
+        }
+        .tour-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1rem;
+            padding-left: 1.6rem;
+            padding-right: 1.6rem;
+        }
+        .tour-meta span {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.55rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            color: #ffffff;
+        }
+        .tour-button {
+            margin-top: auto;
+            display: inline-block;
+            background-color: #FFD700;
+            color: #273F4F;
+            text-decoration: none;
+            padding: 0.95rem 1.3rem;
+            border-radius: 12px;
+            font-weight: 700;
+            text-align: center;
+            margin-top: 1rem;
+        }
+        .tour-button:hover {
+            background-color: #FFC700;
+            text-decoration: none;
+            color: #273F4F;
+        }
+    </style>
+</head>
+<body>
+        <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid px-0">
+            <a class="navbar-brand" href="index.html">
+                <img src="images/Logo/Logo(Digital).jpg" alt="Company Logo" class="logo">
+                <h1>Baguio and Benguet Tours</h1>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="booking.html">Booking</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="guided-tours.html">Tours</a></li>
+                    <li class="nav-item"><a class="nav-link" href="travel-packages.html">Packages</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section style="background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('images/BG-Image.jpg'); background-size: cover; background-position: center; padding: 2rem; border-radius: 18px; color: #ffffff;">
+            <h2>Guided Tours</h2>
+            <p>Discover Baguio and Benguet with local guides who bring every route, cultural story, and hidden view to life. Choose from nature walks, heritage tours, and adventure trips curated for every traveler.</p>
+            <a href="booking.html" class="tour-button">Book a Guided Tour</a>
+        </section>
+
+        <section>
+            <h2>Popular Guided Tours</h2>
+            <div class="tour-grid">
+                <article class="tour-card">
+                    <img src="images/Tours Images/YellowTrail.JPG" alt="Baguio Nature Trail" class="tour-image">
+                    <div class="tour-title">Baguio Nature Trail</div>
+                    <p class="tour-description">Walk through pine forests, historical gardens, and mountain viewpoints with a guide who knows every scenic stop.</p>
+                    <div class="tour-meta">
+                        <span>4 hours</span>
+                        <span>₱1,500 per person</span>
+                    </div>
+                    <a href="contact.html" class="tour-button">Reserve Now</a>
+                </article>
+                <article class="tour-card">
+                    <img src="images/Tours Images/HeritageCulture.jpg" alt="Heritage & Culture Tour" class="tour-image">
+                    <div class="tour-title">Heritage & Culture Tour</div>
+                    <p class="tour-description">Explore Baguio landmarks, local museums, and traditional villages while learning the stories behind each place.</p>
+                    <div class="tour-meta">
+                        <span>5 hours</span>
+                        <span>₱1,800 per person</span>
+                    </div>
+                    <a href="contact.html" class="tour-button">Reserve Now</a>
+                </article>
+                <article class="tour-card">
+                    <img src="images/Tours Images/BaguioMountains.jpg" alt="Benguet Mountain Adventure" class="tour-image">
+                    <div class="tour-title">Benguet Mountain Adventure</div>
+                    <p class="tour-description">Visit mountain overlooks, flower farms, and cool highland scenery with a guided itinerary tailored to thrill-seekers.</p>
+                    <div class="tour-meta">
+                        <span>6 hours</span>
+                        <span>₱2,200 per person</span>
+                    </div>
+                    <a href="contact.html" class="tour-button">Reserve Now</a>
+                </article>
+                <article class="tour-card">
+                    <img src="images/Tours Images/BaguioStrawberries.jpg" alt="Strawberry Farm Excursion" class="tour-image">
+                    <div class="tour-title">Strawberry Farm Excursion</div>
+                    <p class="tour-description">Enjoy strawberry picking, local snacks, and valley views in La Trinidad with a knowledgeable local guide.</p>
+                    <div class="tour-meta">
+                        <span>4 hours</span>
+                        <span>₱1,200 per person</span>
+                    </div>
+                    <a href="contact.html" class="tour-button">Reserve Now</a>
+                </article>
+            </div>
+        </section>
+
+        <section>
+            <h2>Tour Benefits</h2>
+            <ul style="list-style: none; display: grid; gap: 0.75rem; color: #ffffff;">
+                <li style="background: rgba(255,255,255,0.08); padding: 1rem; border-radius: 14px; border: 1px solid rgba(255,255,255,0.12);">Professional local guides with insider knowledge.</li>
+                <li style="background: rgba(255,255,255,0.08); padding: 1rem; border-radius: 14px; border: 1px solid rgba(255,255,255,0.12);">Comfortable, safe routes with flexible timing.</li>
+                <li style="background: rgba(255,255,255,0.08); padding: 1rem; border-radius: 14px; border: 1px solid rgba(255,255,255,0.12);">Easy booking support and personal recommendations.</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Malanum, Baguio and Benguet Tours Creatives.</p>
+        <p>Follow us on <a href="https://www.facebook.com/jha.hrz">Social Media</a></p>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

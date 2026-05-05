@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmation - Baguio and Benguet Tours</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .confirmation-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .form-section,
+        .summary-section {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 18px;
+            padding: 2rem;
+            color: #ffffff;
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #ffffff;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #FE7743;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1.3rem;
+        }
+
+        .form-group label {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 0.85rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background-color: rgba(255, 255, 255, 0.06);
+            color: #ffffff;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: #FFD700;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+        }
+
+        .form-group select option {
+            background-color: #273F4F;
+            color: #ffffff;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .required-indicator {
+            color: #FFD700;
+        }
+
+        .confirmation-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #FFD700, #FFC700);
+            color: #273F4F;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 1rem;
+        }
+
+        .confirmation-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .confirmation-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            border-left: 4px solid #FE7743;
+        }
+
+        .summary-item-label {
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.95rem;
+        }
+
+        .summary-item-value {
+            color: #FFD700;
+            font-weight: 700;
+            text-align: right;
+            flex: 1;
+            margin-left: 1rem;
+        }
+
+        .summary-total {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(254, 119, 67, 0.15));
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid #FE7743;
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .summary-total-label {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .summary-total-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #FFD700;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .success-message {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.15), rgba(56, 142, 60, 0.15));
+            border: 2px solid #4CAF50;
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            color: #FFD700;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-top: 2rem;
+            display: none;
+            animation: slideIn 0.5s ease;
+        }
+
+        .error-message {
+            background: rgba(244, 67, 54, 0.15);
+            border: 1px solid #FF6B6B;
+            border-radius: 10px;
+            padding: 1rem;
+            color: #FFB3B3;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        @media (max-width: 991px) {
+            .confirmation-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .confirmation-container {
+                padding: 0 1rem;
+                margin: 1rem auto;
+            }
+
+            .form-section,
+            .summary-section {
+                padding: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid px-0">
+            <a class="navbar-brand" href="index.html">
+                <img src="images/Logo/Logo(Digital).jpg" alt="Company Logo" class="logo">
+                <h1>Baguio and Benguet Tours</h1>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="booking.html">Booking</a></li>
+                    <li class="nav-item"><a class="nav-link" href="guided-tours.html">Tours</a></li>
+                    <li class="nav-item"><a class="nav-link" href="travel-packages.html">Packages</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="confirmation-container">
+            <!-- Form Section -->
+            <section class="form-section">
+                <h2 class="section-title">Guest Information</h2>
+                <div class="error-message" id="errorMessage">
+                    Please fill in all required fields.
+                </div>
+                <form id="confirmationForm">
+                    <div class="form-group">
+                        <label for="fullName">Full Name <span class="required-indicator">*</span></label>
+                        <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address <span class="required-indicator">*</span></label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number <span class="required-indicator">*</span></label>
+                        <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Address <span class="required-indicator">*</span></label>
+                        <input type="text" id="address" name="address" placeholder="Enter your address" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="paymentMethod">Payment Method <span class="required-indicator">*</span></label>
+                        <select id="paymentMethod" name="paymentMethod" required>
+                            <option value="">-- Select Payment Method --</option>
+                            <option value="credit-card">Credit Card</option>
+                            <option value="debit-card">Debit Card</option>
+                            <option value="bank-transfer">Bank Transfer</option>
+                            <option value="gcash">GCash</option>
+                            <option value="paypal">PayPal</option>
+                            <option value="cash">Cash on Arrival</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="specialRequests">Special Requests</label>
+                        <textarea id="specialRequests" name="specialRequests" placeholder="Any special requests or notes?"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                            <input type="checkbox" id="termsAgreed" name="termsAgreed" required style="margin: 0; width: auto;">
+                            <span>I agree to the terms and conditions <span class="required-indicator">*</span></span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="confirmation-btn">Complete Booking</button>
+                </form>
+            </section>
+
+            <!-- Summary Section -->
+            <section class="summary-section">
+                <h2 class="section-title">Booking Summary</h2>
+                
+                <div class="summary-item">
+                    <span class="summary-item-label">Hotel Name</span>
+                    <span class="summary-item-value" id="summaryHotel">Mountain View Resort</span>
+                </div>
+
+                <div class="summary-item">
+                    <span class="summary-item-label">Location</span>
+                    <span class="summary-item-value" id="summaryLocation">Baguio City</span>
+                </div>
+
+                <div class="summary-item">
+                    <span class="summary-item-label">Check-in Date</span>
+                    <span class="summary-item-value" id="summaryCheckin">Not selected</span>
+                </div>
+
+                <div class="summary-item">
+                    <span class="summary-item-label">Check-out Date</span>
+                    <span class="summary-item-value" id="summaryCheckout">Not selected</span>
+                </div>
+
+                <div class="summary-item">
+                    <span class="summary-item-label">Number of Guests</span>
+                    <span class="summary-item-value" id="summaryGuests">1</span>
+                </div>
+
+                <div class="summary-item">
+                    <span class="summary-item-label">Number of Nights</span>
+                    <span class="summary-item-value" id="summaryNights">1</span>
+                </div>
+
+                <div class="summary-item">
+                    <span class="summary-item-label">Price per Night</span>
+                    <span class="summary-item-value" id="summaryPricePerNight">₱3,500</span>
+                </div>
+
+                <div class="summary-total">
+                    <span class="summary-total-label">Total Amount:</span>
+                    <span class="summary-total-value" id="summaryTotal">₱3,500</span>
+                </div>
+
+                <div class="success-message" id="successMessage">
+                    ✓ Booking complete! Please check your email after 24 hours. Thank you for choosing Baguio and Benguet Tours!
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Malanum, Baguio and Benguet Tours Creatives.</p>
+        <p>Follow us on <a href="https://www.facebook.com/jha.hrz">Social Media</a></p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Retrieve booking details from sessionStorage or URL query string
+        function getBookingDetails() {
+            let bookingData = null;
+            const storedData = sessionStorage.getItem('bookingData');
+            if (storedData) {
+                try {
+                    bookingData = JSON.parse(storedData);
+                } catch (error) {
+                    bookingData = null;
+                }
+            }
+
+            const urlParams = new URLSearchParams(window.location.search);
+            if ((!bookingData || Object.keys(bookingData).length === 0) && urlParams.toString()) {
+                bookingData = {};
+                for (const [key, value] of urlParams.entries()) {
+                    bookingData[key] = value;
+                }
+                sessionStorage.setItem('bookingData', JSON.stringify(bookingData));
+            }
+
+            return bookingData;
+        }
+
+        function loadBookingDetails() {
+            const bookingData = getBookingDetails();
+            if (!bookingData || Object.keys(bookingData).length === 0) {
+                alert('No booking details found. Please complete the booking first.');
+                window.location.href = 'booking.html';
+                return;
+            }
+
+            // Set summary values
+            document.getElementById('summaryHotel').textContent = bookingData.hotelName || 'Mountain View Resort';
+            document.getElementById('summaryLocation').textContent = bookingData.location || 'Baguio City';
+            document.getElementById('summaryCheckin').textContent = bookingData.checkinDate || 'Not selected';
+            document.getElementById('summaryCheckout').textContent = bookingData.checkoutDate || 'Not selected';
+            document.getElementById('summaryGuests').textContent = bookingData.guests || '1';
+            document.getElementById('summaryNights').textContent = bookingData.nights || '1';
+            document.getElementById('summaryPricePerNight').textContent = bookingData.pricePerNight || '₱3,500';
+            document.getElementById('summaryTotal').textContent = bookingData.totalPrice || '₱3,500';
+        }
+
+        // Form validation and submission
+        document.getElementById('confirmationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Get form values
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const address = document.getElementById('address').value.trim();
+            const paymentMethod = document.getElementById('paymentMethod').value.trim();
+            const termsAgreed = document.getElementById('termsAgreed').checked;
+
+            // Validate that all required fields are filled
+            if (!fullName || !email || !phone || !address || !paymentMethod || !termsAgreed) {
+                document.getElementById('errorMessage').style.display = 'block';
+                document.getElementById('errorMessage').textContent = 'Please fill in all required fields and agree to the terms.';
+                return;
+            }
+
+            // Validate email format
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                document.getElementById('errorMessage').style.display = 'block';
+                document.getElementById('errorMessage').textContent = 'Please enter a valid email address.';
+                return;
+            }
+
+            // Validate phone number (basic validation)
+            if (phone.length < 7) {
+                document.getElementById('errorMessage').style.display = 'block';
+                document.getElementById('errorMessage').textContent = 'Please enter a valid phone number.';
+                return;
+            }
+
+            // Hide error message and show success state
+            document.getElementById('errorMessage').style.display = 'none';
+            document.getElementById('confirmationForm').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'block';
+            alert('Booking complete! Please check your email after 24 hours. Thank you for choosing Baguio and Benguet Tours!');
+            window.location.href = 'booking.html';
+
+            // Store confirmation data
+            const confirmationData = {
+                fullName,
+                email,
+                phone,
+                address,
+                paymentMethod,
+                timestamp: new Date().toISOString()
+            };
+            sessionStorage.setItem('confirmationData', JSON.stringify(confirmationData));
+
+            // Optional: Send data to server (would be implemented in production)
+            console.log('Booking confirmed:', confirmationData);
+        });
+
+        // Load booking details when page loads
+        document.addEventListener('DOMContentLoaded', loadBookingDetails);
+    </script>
+</body>
+</html>

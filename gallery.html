@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Baguio and Benguet Tours</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .dropdown-arrow {
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+        .location-dropdown[open] .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body>
+        <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid px-0">
+            <a class="navbar-brand" href="index.html">
+                <img src="images/Logo/Logo(Digital).jpg" alt="Company Logo" class="logo">
+                <h1>Baguio and Benguet Tours</h1>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="booking.html">Booking</a></li>
+                    <li class="nav-item"><a class="nav-link" href="guided-tours.html">Tours</a></li>
+                    <li class="nav-item"><a class="nav-link" href="travel-packages.html">Packages</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section>
+            <h2>Gallery</h2>
+            <p>Explore our collection of stunning destinations and memorable moments from around Baguio and Benguet.</p>
+        </section>
+
+        <section class="gallery-section">
+            <div class="gallery-card">
+                <details class="location-dropdown">
+                    <summary><span class="current-location">Baguio City</span> <span class="dropdown-arrow">▼</span></summary>
+                    <div class="location-list">
+                        <a href="#" data-category="baguio" class="location-option active">Baguio City</a>
+                        <a href="#" data-category="benguet" class="location-option">Benguet</a>
+                    </div>
+                </details>
+
+                <div class="gallery-grid"></div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const galleryData = {
+            baguio: [
+                { title: 'Burnham Park', image: 'images/Baguio City/BurnhamPark.avif', description: 'The city\'s central hub featuring boat rides on the lagoon, biking, and a rose garden.', source: 'https://guidetothephilippines.ph/destinations-and-attractions/burnham-park' },
+                { title: 'Camp John Hay', image: 'images/Baguio City/CampJohnHay.avif', description: 'A former U.S. military base now housing pine-lined trails, the Cemetery of Negativism, and the historic Bell House.', source: 'https://guidetothephilippines.ph/destinations-and-attractions/camp-john-hay'},
+                { title: 'Wright Park and The Mansion', image: 'images/Baguio City/WrightParkAndTheMansion.jpg', description: 'Famous for horseback riding and being the official summer residence of the President of the Philippines.', source: 'https://commons.wikimedia.org/wiki/File:The_Mansion,_Baguio_City._Building_only.jpg' },
+                { title: 'Mines View Park', image: 'images/Baguio City/MinesViewPark.avif', description: 'Offers panoramic views of Benguet’s old mining towns and the Cordillera mountains.', source: 'https://guidetothephilippines.ph/articles/ultimate-guides/december-travel-guide' },
+                { title: 'Baguio Botanical Garden', image: 'images/Baguio City/BotanticalGarden.avif', description: 'A peaceful space showcasing local flora and cultural statues.', source: 'https://wanderboat.ai/attractions/philippines/baguio/baguio-botanical-garden/T5r3J7YFTiSPtALBDGx20A' },
+                { title: 'Sky Ranch Baguio', image: 'images/Baguio City/SkyRanchBaguio.jpg', description: 'A theme park located beside SM Baguio with various rides and a ferris wheel.', source: 'https://www.klook.com/en-IN/destination/c365498-baguio/' },
+                { title: 'Mirador Heritage and Eco-Spirituality Park', image: 'images/Baguio City/MiradorAndEcoPark.jpg', description: 'A rising attraction with Japan-inspired bamboo groves and a Peace Memorial.', source: 'https://shoestringdiary.wordpress.com/2023/05/12/mirador-heritage-and-eco-park-relishing-baguios-newest-attraction/' },
+                { title: 'Igorot Stone Kingdom', image: 'images/Baguio City/IgorotStoneKingdom.jpg', description: 'A man-made park showcasing modern and traditional Igorot rock-laying skills.', source: 'https://en.wikipedia.org/wiki/Igorot_Stone_Kingdom' },
+                { title: 'Heritage Hill (Old Diplomat Hotel)', image: 'images/Baguio City/DiplomatHotel.avif', description: 'A historic site known for its haunting past and panoramic city views.', source: 'https://guidetothephilippines.ph/trips-and-experiences/tours-by-destination/baguio-city-day-tour-strawberry-picking' },
+                { title: 'Baguio Cathedral (Our Lady of Atonement)', image: 'images/Baguio City/Cathedral.avif', description: 'An iconic pink-colored cathedral overlooking Session Road.', source: 'https://guidetothephilippines.ph/destinations-and-attractions/baguio-cathedral' },
+                { title: 'Tam-awan Village', image: 'images/Baguio City/Tam-awanVillage.jpg', description: 'A living museum with traditional Ifugao and Kalinga huts and art galleries.', source: 'https://www.travelersuniverse.com/4-best-tours-in-baguio/' },
+                { title: 'Laperal White House', image: 'images/Baguio City/LaperalWhiteHouse.jpg', description: 'A Victorian-style mansion known for its history and reported hauntings.', source: 'https://en.wikipedia.org/wiki/Laperal_White_House' },
+                { title: 'Session Road', image: 'images/Baguio City/SessionRoad.jpg', description: 'The city\'s main thoroughfare lined with shops and restaurants.', source: 'https://en.wikipedia.org/wiki/Session_Road' },
+                { title: 'Baguio Night Market', image: 'images/Baguio City/NightMarket.webp', description: 'A popular late-night spot along Harrison Road for second-hand items and street food.', source: 'https://www.traveloka.com/en-my/explore/tips/explore-baguio-night-market-acc/408994' },
+                { title: 'Baguio Public Market', image: 'images/Baguio City/PublicMarket.jpg', description: 'The best place for fresh highland vegetables and local souvenirs like strawberry jam.', source: 'https://www.tripadvisor.co.nz/Attraction_Review-g298445-d1522874-Reviews-Baguio_City_Market-Baguio_Benguet_Province_Cordillera_Region_Luzon.html' },
+            ],
+            benguet: [
+                { title: 'Mount Pulag National Park', image: 'images/Benguet/MountPulag.jpg', description: 'The highest peak in Luzon, famous for its "sea of clouds" and sunrise views.', source: 'https://en.wikipedia.org/wiki/Mount_Pulag' },
+                { title: 'Mount Ulap (Itogon)', image: 'images/Benguet/MountUlap.jpg', description: 'A beginner-friendly hike known for its scenic ridges and the Gungal Rock formation.', source: 'https://www.abs-cbn.com/life/02/25/17/5-reasons-why-people-hike-to-mount-ulap' },
+                { title: 'Mt. Kalugong Cultural Village (La Trinidad)', image: 'images/Benguet/MountKalugong.jpg', description: 'Offers rock formations and overlooking views of the La Trinidad valley.', source: 'https://www.tripadvisor.com/HotelsNear-g676743-d5029798-Mt_Kalugong_Eco_Park-La_Trinidad_Benguet_Province_Cordillera_Region_Luzon.html' },
+                { title: 'Mount Costa (La Trinidad)', image: 'images/Benguet/MountCosta.jpg', description: 'A landscaped garden park with 24 themed sections.', source: 'https://wanderera.com/mount-costa/' },
+                { title: 'Mount Ugo (Itogon)', image: 'images/Benguet/MountUgo.webp', description: 'A challenging trekking destination bordering Benguet and Nueva Vizcaya.', source: 'https://www.aaronpalabyab.com/blog/2016/2/26/photo-diary-mt-ugo-part-1' },
+                { title: 'La Trinidad Strawberry Farm', image: 'images/Benguet/StrawberryFarm.jpg', description: 'Where tourists can experience strawberry picking in the "Strawberry Capital".', source: 'https://www.tripadvisor.com/Attraction_Review-g676743-d3946848-Reviews-or20-Strawberry_Farm-La_Trinidad_Benguet_Province_Cordillera_Region_Luzon.html' },
+                { title: 'Colors of StoBoSa (Valley of Colors)', image: 'images/Benguet/ValleyOfColors.jpg', description: 'A massive community mural featuring hundreds of brightly painted houses in La Trinidad.', source: 'https://ph.hotels.com/de987911/hotels-la-trinidad-philippines/' },
+                { title: 'Northern Blossom Flower Farm (Atok)', image: 'images/Benguet/NorthBlossomFlower.jpg', description: 'Famous for its terraced flower gardens and "rose cabbages".', source: 'https://www.tripadvisor.com/Attraction_Review-g15348750-d14187290-Reviews-or30-Northern_Blossom_Flower_Farm-Atok_Benguet_Province_Cordillera_Region_Luzo.html' },
+                { title: 'Bell Church', image: 'images/Benguet/BellChurch.jpg', description: 'A Taoist temple complex located near the Baguio-La Trinidad boundary.', source: 'https://www.lakadpilipinas.com/2013/02/a-quiet-afternoon-at-baguio-citys-bell.html' },
+                { title: 'Asin Hot Springs (Tuba)', image: 'images/Benguet/AsinHotSpring.avif', description: 'A destination for relaxing in naturally heated mineral pools.', source: 'https://guidetothephilippines.ph/destinations-and-attractions/asin-hot-spring' },
+            ],
+        };
+
+        const galleryGrid = document.querySelector('.gallery-grid');
+        const currentLocation = document.querySelector('.current-location');
+        const locationOptions = document.querySelectorAll('.location-option');
+
+        function renderGallery(category) {
+            const items = galleryData[category] || [];
+            currentLocation.textContent = category === 'baguio' ? 'Baguio City' : 'Benguet';
+            galleryGrid.innerHTML = items.map(item => {
+                const imageElement = item.image
+                    ? `<img src="${item.image}" alt="${item.title}">`
+                    : `<div class="gallery-placeholder">Image coming soon</div>`;
+                const description = item.description ? `<p>${item.description}</p>` : '';
+                const sourceUrl = item.source || 'https://www.example.com';
+                const sourceLink = `<p class="gallery-item-link"><a href="${sourceUrl}" target="_blank" rel="noreferrer noopener">Image source</a></p>`;
+                return `
+                    <div class="gallery-item">
+                        ${imageElement}
+                        <div class="gallery-i                        {
+                          title: 'Burnham Park',
+                          image: 'images/Baguio City/BurnhamPark.avif',
+                          description: 'The city\'s central hub...',
+                          source: 'https://your-image-source-link.com'
+                        }tem-content">
+                            <h3>${item.title}</h3>
+                            ${description}
+                            ${sourceLink}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        locationOptions.forEach(option => {
+            option.addEventListener('click', event => {
+                event.preventDefault();
+                const category = option.dataset.category;
+                renderGallery(category);
+                locationOptions.forEach(link => link.classList.toggle('active', link === option));
+                document.querySelector('.location-dropdown').removeAttribute('open');
+            });
+        });
+
+        renderGallery('baguio');
+    </script>
+
+    <footer>
+        <p>&copy; 2026 Malanum, Baguio and Benguet Tours Creatives.</p>
+        <p>Follow us on <a href="https://www.facebook.com/jha.hrz">Social Media</a></p>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
