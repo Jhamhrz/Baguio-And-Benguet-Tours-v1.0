@@ -29,7 +29,7 @@
         }
 
         .booking-filters {
-            background-color: #447D9B;
+            background-color: #7BAE7F;
             padding: 2rem;
             border-radius: 14px;
             margin-bottom: 2rem;
@@ -65,16 +65,17 @@
         }
 
         .filter-group select option {
-            background-color: #273F4F;
+            background-color: #2E5E4E;
             color: #ffffff;
         }
 
         .search-btn {
-            align-self: flex-end;
-            padding: 0.8rem 2rem;
-            background-color: #FFD700;
-            color: #273F4F;
-            border: none;
+            align-self: center;
+            margin: 0 auto;
+            padding: 0.9rem 2rem;
+            background-color: #2E5E4E;
+            color: #ffffff;
+            border: 1px solid #2E5E4E;
             border-radius: 8px;
             font-weight: 600;
             cursor: pointer;
@@ -82,7 +83,7 @@
         }
 
         .search-btn:hover {
-            background-color: #FFC700;
+            background-color: #24453b;
         }
 
         .hotel-grid {
@@ -93,7 +94,7 @@
         }
 
         .hotel-card {
-            background-color: #FE7743;
+            background-color: #7BAE7F;
             border-radius: 14px;
             overflow: hidden;
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
@@ -110,7 +111,7 @@
             height: 200px;
             overflow: hidden;
             border-radius: 14px 14px 0 0;
-            background-color: #273F4F;
+            background-color: #2E5E4E;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -134,7 +135,7 @@
         }
 
         .hotel-rating {
-            color: #FFD700;
+            color: #D97B4A;
             font-size: 0.9rem;
             margin-bottom: 0.8rem;
         }
@@ -177,14 +178,14 @@
             content: "✓";
             position: absolute;
             left: 0;
-            color: #FFD700;
+            color: #D97B4A;
             font-weight: bold;
         }
 
         .book-btn {
             width: 100%;
             padding: 0.9rem;
-            background-color: #273F4F;
+            background-color: #2E5E4E;
             color: #ffffff;
             border: none;
             border-radius: 8px;
@@ -194,7 +195,7 @@
         }
 
         .book-btn:hover {
-            background-color: #1a2a35;
+            background-color: #24453b;
         }
 
         .filter-dropdown {
@@ -241,7 +242,7 @@
             top: calc(100% + 0.5rem);
             left: 0;
             right: 0;
-            background-color: #FE7743;
+            background-color: #2E5E4E;
             border-radius: 8px;
             border: 1px solid rgba(255, 255, 255, 0.2);
             box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
@@ -389,23 +390,40 @@
         ];
 
         let currentPage = 1;
+        let filteredHotels = [...hotels];
 
         function updateHotel() {
-            const hotel = hotels[currentPage - 1];
             const hotelImage = document.getElementById('hotelImage');
-            if (hotelImage && hotel.image) {
-                hotelImage.src = hotel.image;
-                hotelImage.alt = hotel.name;
-            }
-            document.getElementById('hotelName').textContent = hotel.name;
-            document.getElementById('hotelRating').textContent = hotel.rating;
-            document.getElementById('hotelLocation').textContent = hotel.location;
-            document.getElementById('hotelPrice').textContent = hotel.price;
-            
+            const hotelName = document.getElementById('hotelName');
+            const hotelRating = document.getElementById('hotelRating');
+            const hotelLocation = document.getElementById('hotelLocation');
+            const hotelPrice = document.getElementById('hotelPrice');
             const featuresList = document.getElementById('hotelFeatures');
+            const pageNumber = document.getElementById('pageNumber');
+
+            if (!filteredHotels.length) {
+                hotelImage.style.display = 'none';
+                hotelName.textContent = 'No matching hotels found';
+                hotelRating.textContent = '';
+                hotelLocation.textContent = '';
+                hotelPrice.textContent = '';
+                featuresList.innerHTML = '<li style="color: rgba(255, 255, 255, 0.8);">Try changing your filters to find available stays.</li>';
+                pageNumber.textContent = 'Page 0 / 0';
+                return;
+            }
+
+            const hotel = filteredHotels[currentPage - 1];
+            if (hotelImage) {
+                hotelImage.style.display = hotel.image ? 'block' : 'none';
+                hotelImage.src = hotel.image || '';
+                hotelImage.alt = hotel.name || 'Hotel image';
+            }
+            hotelName.textContent = hotel.name;
+            hotelRating.textContent = hotel.rating;
+            hotelLocation.textContent = hotel.location;
+            hotelPrice.textContent = hotel.price;
             featuresList.innerHTML = hotel.features.map(feature => `<li>${feature}</li>`).join('');
-            
-            document.getElementById('pageNumber').textContent = `Page ${currentPage} / ${hotels.length}`;
+            pageNumber.textContent = `Page ${currentPage} / ${filteredHotels.length}`;
         }
 
         function goToPrevious() {
@@ -416,7 +434,7 @@
         }
 
         function goToNext() {
-            if (currentPage < hotels.length) {
+            if (currentPage < filteredHotels.length) {
                 currentPage++;
                 updateHotel();
             }
@@ -426,6 +444,35 @@
             document.getElementById(dropdownId + 'Display').textContent = displayText;
             document.getElementById(dropdownId).value = value;
             document.getElementById(dropdownId + 'Details').open = false;
+        }
+
+        function searchHotels() {
+            const locationFilter = document.getElementById('location').value;
+            const priceFilter = document.getElementById('price').value;
+
+            filteredHotels = hotels.filter(hotel => {
+                const priceValue = parseInt(hotel.price.replace(/[^0-9]/g, ''), 10);
+                const matchesLocation =
+                    locationFilter === 'all' ||
+                    (locationFilter === 'baguio' && hotel.location.includes('Baguio')) ||
+                    (locationFilter === 'benguet' && hotel.location.includes('Benguet'));
+
+                let matchesPrice = true;
+                if (priceFilter === 'under2000') {
+                    matchesPrice = priceValue < 2000;
+                } else if (priceFilter === '2k-5k') {
+                    matchesPrice = priceValue >= 2000 && priceValue <= 5000;
+                } else if (priceFilter === '5k-10k') {
+                    matchesPrice = priceValue > 5000 && priceValue <= 10000;
+                } else if (priceFilter === 'above10k') {
+                    matchesPrice = priceValue > 10000;
+                }
+
+                return matchesLocation && matchesPrice;
+            });
+
+            currentPage = 1;
+            updateHotel();
         }
 
         function bookHotel() {
@@ -477,6 +524,8 @@
             const queryString = new URLSearchParams(bookingData).toString();
             window.location.href = 'booking-confirmation.html?' + queryString;
         }
+
+        window.addEventListener('DOMContentLoaded', updateHotel);
     </script>
 </head>
 <body>
@@ -505,7 +554,7 @@
 
     <main style="padding: 0 2rem; display: flex; justify-content: center;">
         <div style="display: flex; gap: 1.5rem; width: 100%; max-width: 1400px;">
-            <section style="flex: 1.2; min-width: 0; padding: 2rem; margin: 0; background-color: #FE7743; border-radius: 14px; border-left: 6px solid #447D9B; height: fit-content;">
+            <section style="flex: 1.2; min-width: 0; padding: 2rem; margin: 0; background-color: #7BAE7F; border-radius: 14px; border-left: 6px solid #D97B4A; height: fit-content;">
                 <h2 style="margin-bottom: 1.5rem; font-size: 1.8rem; color: #ffffff;">Find Your Perfect Stay</h2>
                 <p style="font-size: 1rem; opacity: 0.95; margin-bottom: 1.5rem; color: #ffffff;">Discover the best hotels and accommodations in Baguio and Benguet.</p>
 
@@ -558,7 +607,7 @@
                     </div>
                     <input type="hidden" id="price" value="all">
 
-                    <button class="search-btn" style="align-self: stretch; margin-top: 0.5rem;">Search</button>
+                    <button class="search-btn btn btn-secondary" type="button" onclick="searchHotels()">Search</button>
                 </div>
             </section>
 
@@ -578,18 +627,18 @@
                             <li>Restaurant</li>
                             <li>Mountain View</li>
                         </ul>
-                        <button class="book-btn" onclick="bookHotel()">Book Now</button>
+                        <button class="book-btn btn btn-primary" onclick="bookHotel()">Book Now</button>
                     </div>
                 </div>
 
                 <div style="display: flex; align-items: center; justify-content: center; gap: 2rem; margin-top: 2rem;">
-                    <button onclick="goToPrevious()" style="background-color: #FFD700; color: #273F4F; border: none; padding: 0.8rem 1.5rem; font-size: 1.2rem; font-weight: 700; cursor: pointer; border-radius: 8px; transition: background-color 0.2s ease;" onmouseover="this.style.backgroundColor='#FFC700'" onmouseout="this.style.backgroundColor='#FFD700'">
+                    <button class="btn btn-outline btn-icon" onclick="goToPrevious()">
                         ←
                     </button>
                     <div style="color: #ffffff; font-size: 1.3rem; font-weight: 600; min-width: 80px; text-align: center;" id="pageNumber">
                         Page 1 / 12
                     </div>
-                    <button onclick="goToNext()" style="background-color: #FFD700; color: #273F4F; border: none; padding: 0.8rem 1.5rem; font-size: 1.2rem; font-weight: 700; cursor: pointer; border-radius: 8px; transition: background-color 0.2s ease;" onmouseover="this.style.backgroundColor='#FFC700'" onmouseout="this.style.backgroundColor='#FFD700'">
+                    <button class="btn btn-outline btn-icon" onclick="goToNext()">
                         →
                     </button>
                 </div>
