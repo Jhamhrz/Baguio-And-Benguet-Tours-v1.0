@@ -90,7 +90,7 @@
         .confirmation-btn {
             width: 100%;
             padding: 1rem;
-            background-color: #D97B4A;
+            background-color: #2E5E4E;
             color: #F8F5EF;
             border: none;
             border-radius: 10px;
@@ -103,7 +103,7 @@
 
         .confirmation-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(217, 123, 74, 0.3);
+            box-shadow: 0 8px 20px rgba(46, 94, 78, 0.3);
         }
 
         .confirmation-btn:disabled {
@@ -217,6 +217,295 @@
                 font-size: 1.4rem;
             }
         }
+
+        /* Payment Details Styles */
+        .payment-details {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .payment-method-section {
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .payment-method-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #2E5E4E;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group.half {
+            flex: 1;
+        }
+
+        .form-group.third {
+            flex: 1;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .form-group.half,
+            .form-group.third {
+                flex: none;
+            }
+        }
+
+        .card-input-container {
+            position: relative;
+        }
+
+        .card-input-container input {
+            width: 100%;
+            padding-right: 50px;
+        }
+
+        .card-icon {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 30px;
+            height: 20px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        .bank-instructions,
+        .gcash-instructions,
+        .cash-confirmation {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #2E5E4E;
+        }
+
+        .paypal-container {
+            text-align: center;
+        }
+
+        .paypal-btn {
+            background: #0070ba;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: background-color 0.2s;
+        }
+
+        .paypal-btn:hover {
+            background: #005ea6;
+        }
+
+        .paypal-status {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(46, 94, 78, 0.1);
+            border-radius: 8px;
+            border: 1px solid #2E5E4E;
+        }
+
+        .file-preview {
+            margin-top: 0.5rem;
+            max-width: 200px;
+            max-height: 200px;
+            border-radius: 8px;
+            overflow: hidden;
+            display: none;
+        }
+
+        .file-preview img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .error-message {
+            background: rgba(244, 67, 54, 0.15);
+            border: 1px solid #FF6B6B;
+            border-radius: 10px;
+            padding: 1rem;
+            color: #FFB3B3;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .input-error {
+            border-color: #FF6B6B !important;
+            box-shadow: 0 0 10px rgba(255, 107, 107, 0.2) !important;
+        }
+
+        .input-success {
+            border-color: #2E5E4E !important;
+            box-shadow: 0 0 10px rgba(46, 94, 78, 0.2) !important;
+        }
+
+        /* Booking Protection Modal Styles */
+        .booking-protection-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            animation: fadeInModal 0.3s ease;
+        }
+
+        @keyframes fadeInModal {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-content {
+            position: relative;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            padding: 2rem;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            animation: slideInModal 0.3s ease;
+        }
+
+        @keyframes slideInModal {
+            from {
+                transform: translateY(-30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .modal-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #06402B;
+            margin-bottom: 0.75rem;
+        }
+
+        .modal-message {
+            font-size: 0.95rem;
+            color: #333333;
+            margin-bottom: 2rem;
+            line-height: 1.5;
+        }
+
+        .modal-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .modal-btn {
+            padding: 0.95rem 1.5rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .modal-btn-primary {
+            background-color: #2E5E4E;
+            color: #F8F5EF;
+            order: -1;
+        }
+
+        .modal-btn-primary:hover {
+            background-color: #24453b;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(46, 94, 78, 0.3);
+        }
+
+        .modal-btn-secondary {
+            background-color: #E3D9CF;
+            color: #06402B;
+        }
+
+        .modal-btn-secondary:hover {
+            background-color: #D9CDBF;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-btn:active {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 576px) {
+            .modal-content {
+                padding: 1.5rem;
+                width: 85%;
+            }
+
+            .modal-title {
+                font-size: 1.4rem;
+            }
+
+            .modal-message {
+                font-size: 0.9rem;
+            }
+
+            .modal-btn {
+                padding: 0.85rem 1.2rem;
+                font-size: 0.95rem;
+            }
+        }
     </style>
 </head>
 <body>
@@ -242,6 +531,24 @@
             </div>
         </div>
     </nav>
+
+    <!-- Booking Protection Modal -->
+    <div id="bookingProtectionModal" class="booking-protection-modal" style="display: none;">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <div class="modal-icon">⚠️</div>
+            <h2 class="modal-title">Unsaved Changes</h2>
+            <p class="modal-message">It seems like you haven't finished booking yet! Are you sure you want to cancel?</p>
+            <div class="modal-buttons">
+                <button type="button" class="modal-btn modal-btn-primary" id="continueBtnModal">
+                    No, Continue Booking
+                </button>
+                <button type="button" class="modal-btn modal-btn-secondary" id="cancelBtnModal">
+                    Yes, Cancel Booking
+                </button>
+            </div>
+        </div>
+    </div>
 
     <main>
         <div class="confirmation-container">
@@ -283,6 +590,167 @@
                             <option value="paypal">PayPal</option>
                             <option value="cash">Cash on Arrival</option>
                         </select>
+                    </div>
+
+                    <!-- Payment Details Section -->
+                    <div id="paymentDetails" class="payment-details" style="display: none;">
+                        <!-- Credit Card Section -->
+                        <div id="creditCardSection" class="payment-method-section" style="display: none;">
+                            <h3 class="payment-method-title">Credit Card Details</h3>
+                            <div class="form-row">
+                                <div class="form-group half">
+                                    <label for="cardholderName">Cardholder Name <span class="required-indicator">*</span></label>
+                                    <input type="text" id="cardholderName" name="cardholderName" placeholder="John Doe" maxlength="50">
+                                </div>
+                                <div class="form-group half">
+                                    <label for="cardNumber">Card Number <span class="required-indicator">*</span></label>
+                                    <div class="card-input-container">
+                                        <input type="text" id="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                                        <div class="card-icon" id="cardIcon"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group third">
+                                    <label for="expiryMonth">Expiry Month <span class="required-indicator">*</span></label>
+                                    <select id="expiryMonth" name="expiryMonth">
+                                        <option value="">MM</option>
+                                        <option value="01">01</option>
+                                        <option value="02">02</option>
+                                        <option value="03">03</option>
+                                        <option value="04">04</option>
+                                        <option value="05">05</option>
+                                        <option value="06">06</option>
+                                        <option value="07">07</option>
+                                        <option value="08">08</option>
+                                        <option value="09">09</option>
+                                        <option value="10">10</option>
+                                        <option value="11">11</option>
+                                        <option value="12">12</option>
+                                    </select>
+                                </div>
+                                <div class="form-group third">
+                                    <label for="expiryYear">Expiry Year <span class="required-indicator">*</span></label>
+                                    <select id="expiryYear" name="expiryYear">
+                                        <option value="">YY</option>
+                                        <script>
+                                            const currentYear = new Date().getFullYear();
+                                            for (let i = 0; i < 20; i++) {
+                                                document.write(`<option value="${(currentYear + i).toString().slice(-2)}">${currentYear + i}</option>`);
+                                            }
+                                        </script>
+                                    </select>
+                                </div>
+                                <div class="form-group third">
+                                    <label for="cvv">CVV <span class="required-indicator">*</span></label>
+                                    <input type="text" id="cvv" name="cvv" placeholder="123" maxlength="4" inputmode="numeric">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group half">
+                                    <label for="billingAddress">Billing Address <span class="required-indicator">*</span></label>
+                                    <input type="text" id="billingAddress" name="billingAddress" placeholder="123 Main St">
+                                </div>
+                                <div class="form-group half">
+                                    <label for="zipCode">ZIP/Postal Code <span class="required-indicator">*</span></label>
+                                    <input type="text" id="zipCode" name="zipCode" placeholder="12345" maxlength="10">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bank Transfer Section -->
+                        <div id="bankTransferSection" class="payment-method-section" style="display: none;">
+                            <h3 class="payment-method-title">Bank Transfer Details</h3>
+                            <div class="bank-instructions">
+                                <p><strong>Bank Details:</strong></p>
+                                <p>Bank: BDO Unibank<br>Account Name: Baguio and Benguet Tours<br>Account Number: 1234-5678-9012<br>Reference: Your Booking ID</p>
+                            </div>
+                            <div class="form-group">
+                                <label for="bankName">Your Bank <span class="required-indicator">*</span></label>
+                                <select id="bankName" name="bankName">
+                                    <option value="">-- Select Your Bank --</option>
+                                    <option value="bdo">BDO</option>
+                                    <option value="bpi">BPI</option>
+                                    <option value="metrobank">Metrobank</option>
+                                    <option value="landbank">Landbank</option>
+                                    <option value="unionbank">Unionbank</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group half">
+                                    <label for="accountName">Account Name <span class="required-indicator">*</span></label>
+                                    <input type="text" id="accountName" name="accountName" placeholder="Your Account Name">
+                                </div>
+                                <div class="form-group half">
+                                    <label for="accountNumber">Account Number <span class="required-indicator">*</span></label>
+                                    <input type="text" id="accountNumber" name="accountNumber" placeholder="Your Account Number">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="referenceNumber">Reference Number <span class="required-indicator">*</span></label>
+                                <input type="text" id="referenceNumber" name="referenceNumber" placeholder="Transaction Reference">
+                            </div>
+                            <div class="form-group">
+                                <label for="proofOfPayment">Upload Proof of Payment <span class="required-indicator">*</span></label>
+                                <input type="file" id="proofOfPayment" name="proofOfPayment" accept="image/*,.pdf">
+                                <div class="file-preview" id="proofPreview"></div>
+                            </div>
+                        </div>
+
+                        <!-- GCash Section -->
+                        <div id="gcashSection" class="payment-method-section" style="display: none;">
+                            <h3 class="payment-method-title">GCash Payment</h3>
+                            <div class="gcash-instructions">
+                                <p>Send payment to: <strong>0917-123-4567</strong></p>
+                                <p>Amount: <span id="gcashAmount">₱3,500</span></p>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group half">
+                                    <label for="gcashNumber">GCash Number <span class="required-indicator">*</span></label>
+                                    <input type="tel" id="gcashNumber" name="gcashNumber" placeholder="0917-123-4567" maxlength="13">
+                                </div>
+                                <div class="form-group half">
+                                    <label for="gcashName">Full Name <span class="required-indicator">*</span></label>
+                                    <input type="text" id="gcashName" name="gcashName" placeholder="Registered GCash Name">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="gcashReference">Reference Number <span class="required-indicator">*</span></label>
+                                <input type="text" id="gcashReference" name="gcashReference" placeholder="GCash Reference">
+                            </div>
+                            <div class="form-group">
+                                <label for="gcashReceipt">Upload Receipt <span class="required-indicator">*</span></label>
+                                <input type="file" id="gcashReceipt" name="gcashReceipt" accept="image/*">
+                                <div class="file-preview" id="gcashPreview"></div>
+                            </div>
+                        </div>
+
+                        <!-- PayPal Section -->
+                        <div id="paypalSection" class="payment-method-section" style="display: none;">
+                            <h3 class="payment-method-title">PayPal Payment</h3>
+                            <div class="paypal-container">
+                                <p>You will be redirected to PayPal to complete your payment securely.</p>
+                                <button type="button" class="paypal-btn" id="paypalBtn">
+                                    <img src="https://www.paypalobjects.com/webstatic/en_US/i/buttons/PP_logo_h_100x26.png" alt="PayPal" style="height: 26px;">
+                                    Pay with PayPal
+                                </button>
+                                <div class="paypal-status" id="paypalStatus" style="display: none;">
+                                    <p>✓ Connected to PayPal. Processing payment...</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cash on Arrival Section -->
+                        <div id="cashSection" class="payment-method-section" style="display: none;">
+                            <h3 class="payment-method-title">Cash on Arrival</h3>
+                            <div class="cash-confirmation">
+                                <p>✓ You have selected Cash on Arrival.</p>
+                                <p>Please prepare the exact amount: <strong><span id="cashAmount">₱3,500</span></strong></p>
+                                <p>Payment will be collected upon your arrival at the hotel.</p>
+                                <p><em>Note: Please have exact change ready.</em></p>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="form-group">
@@ -359,6 +827,107 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
+        // ===== BOOKING PROTECTION SYSTEM =====
+        let isBookingInProgress = false;
+        let isBookingSuccessful = false;
+        let pendingNavigation = null;
+
+        function initializeBookingProtection() {
+            const form = document.getElementById('confirmationForm');
+            const formInputs = form.querySelectorAll('input, select, textarea');
+            const modal = document.getElementById('bookingProtectionModal');
+            const continueBtnModal = document.getElementById('continueBtnModal');
+            const cancelBtnModal = document.getElementById('cancelBtnModal');
+            const modalOverlay = document.getElementById('modalOverlay');
+
+            // Track form changes
+            formInputs.forEach(input => {
+                input.addEventListener('change', () => {
+                    isBookingInProgress = true;
+                });
+                input.addEventListener('input', () => {
+                    isBookingInProgress = true;
+                });
+            });
+
+            // Prevent page unload
+            window.addEventListener('beforeunload', function(e) {
+                if (isBookingInProgress && !isBookingSuccessful) {
+                    e.preventDefault();
+                    e.returnValue = '';
+                    return '';
+                }
+            });
+
+            // Handle back button
+            window.addEventListener('popstate', function(e) {
+                if (isBookingInProgress && !isBookingSuccessful) {
+                    e.preventDefault();
+                    showBookingProtectionModal();
+                    window.history.pushState(null, null, window.location.href);
+                }
+            });
+
+            // Intercept link clicks
+            document.addEventListener('click', function(e) {
+                const link = e.target.closest('a[href]');
+                if (link && isBookingInProgress && !isBookingSuccessful) {
+                    const href = link.getAttribute('href');
+                    // Don't prevent internal form links or current page links
+                    if (!href.startsWith('#') && href !== window.location.href) {
+                        e.preventDefault();
+                        pendingNavigation = href;
+                        showBookingProtectionModal();
+                    }
+                }
+            }, true);
+
+            // Modal button handlers
+            continueBtnModal.addEventListener('click', function() {
+                hideBookingProtectionModal();
+                pendingNavigation = null;
+            });
+
+            cancelBtnModal.addEventListener('click', function() {
+                isBookingInProgress = false;
+                isBookingSuccessful = false;
+                hideBookingProtectionModal();
+                if (pendingNavigation) {
+                    window.location.href = pendingNavigation;
+                } else {
+                    window.history.back();
+                }
+            });
+
+            modalOverlay.addEventListener('click', function() {
+                // Don't close modal on overlay click to prevent accidental dismissal
+                return false;
+            });
+
+            // Initialize history push state for back button detection
+            window.history.pushState(null, null, window.location.href);
+        }
+
+        function showBookingProtectionModal() {
+            const modal = document.getElementById('bookingProtectionModal');
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function hideBookingProtectionModal() {
+            const modal = document.getElementById('bookingProtectionModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function disableBookingProtection() {
+            isBookingInProgress = false;
+            isBookingSuccessful = true;
+        }
+
+        // ===== END BOOKING PROTECTION SYSTEM =====
+    </script>
+    <script>
         // Retrieve booking details from sessionStorage or URL query string
         function getBookingDetails() {
             let bookingData = null;
@@ -400,6 +969,9 @@
             document.getElementById('summaryNights').textContent = bookingData.nights || '1';
             document.getElementById('summaryPricePerNight').textContent = bookingData.pricePerNight || '₱3,500';
             document.getElementById('summaryTotal').textContent = bookingData.totalPrice || '₱3,500';
+
+            // Update payment amounts
+            updatePaymentAmounts();
         }
 
         // Form validation and submission
@@ -436,12 +1008,25 @@
                 return;
             }
 
+            // Validate payment details
+            if (!validatePaymentForm()) {
+                return;
+            }
+
             // Hide error message and show success state
             document.getElementById('errorMessage').style.display = 'none';
             document.getElementById('confirmationForm').style.display = 'none';
             document.getElementById('successMessage').style.display = 'block';
+            
+            // Disable booking protection after successful submission
+            disableBookingProtection();
+            
             alert('Booking complete! Please check your email after 24 hours. Thank you for choosing Baguio and Benguet Tours!');
-            window.location.href = 'booking.html';
+            
+            // Allow navigation after successful booking
+            setTimeout(() => {
+                window.location.href = 'booking.html';
+            }, 1000);
 
             // Store confirmation data
             const confirmationData = {
@@ -459,7 +1044,203 @@
         });
 
         // Load booking details when page loads
-        document.addEventListener('DOMContentLoaded', loadBookingDetails);
+        document.addEventListener('DOMContentLoaded', function() {
+            loadBookingDetails();
+            initializePaymentMethods();
+            initializeBookingProtection();
+        });
+
+        function initializePaymentMethods() {
+            const paymentMethodSelect = document.getElementById('paymentMethod');
+            const paymentDetails = document.getElementById('paymentDetails');
+            const sections = {
+                'credit-card': 'creditCardSection',
+                'debit-card': 'creditCardSection',
+                'bank-transfer': 'bankTransferSection',
+                'gcash': 'gcashSection',
+                'paypal': 'paypalSection',
+                'cash': 'cashSection'
+            };
+
+            paymentMethodSelect.addEventListener('change', function() {
+                const selectedMethod = this.value;
+                
+                // Hide all sections
+                Object.values(sections).forEach(id => {
+                    document.getElementById(id).style.display = 'none';
+                });
+
+                // Show payment details if method selected
+                if (selectedMethod) {
+                    paymentDetails.style.display = 'block';
+                    const sectionId = sections[selectedMethod];
+                    if (sectionId) {
+                        document.getElementById(sectionId).style.display = 'block';
+                    }
+                    
+                    // Update amounts for GCash and Cash
+                    updatePaymentAmounts();
+                } else {
+                    paymentDetails.style.display = 'none';
+                }
+            });
+
+            // Card number formatting
+            const cardNumberInput = document.getElementById('cardNumber');
+            cardNumberInput.addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+                let formatted = value.replace(/(.{4})/g, '$1 ').trim();
+                e.target.value = formatted.substring(0, 19);
+                detectCardType(value);
+            });
+
+            // CVV numeric only
+            const cvvInput = document.getElementById('cvv');
+            cvvInput.addEventListener('input', function(e) {
+                e.target.value = e.target.value.replace(/[^0-9]/g, '');
+            });
+
+            // GCash number formatting
+            const gcashNumberInput = document.getElementById('gcashNumber');
+            gcashNumberInput.addEventListener('input', function(e) {
+                let value = e.target.value.replace(/[^0-9]/g, '');
+                if (value.length >= 4) {
+                    value = value.substring(0, 4) + '-' + value.substring(4, 7) + '-' + value.substring(7, 11);
+                }
+                e.target.value = value.substring(0, 13);
+            });
+
+            // File upload previews
+            setupFilePreview('proofOfPayment', 'proofPreview');
+            setupFilePreview('gcashReceipt', 'gcashPreview');
+
+            // PayPal button
+            document.getElementById('paypalBtn').addEventListener('click', function() {
+                this.style.display = 'none';
+                document.getElementById('paypalStatus').style.display = 'block';
+                setTimeout(() => {
+                    alert('PayPal payment simulated successfully!');
+                    document.getElementById('paypalStatus').innerHTML = '<p>✓ Payment completed via PayPal!</p>';
+                }, 2000);
+            });
+        }
+
+        function detectCardType(number) {
+            const cardIcon = document.getElementById('cardIcon');
+            const cleanNumber = number.replace(/\s+/g, '');
+            
+            if (/^4/.test(cleanNumber)) {
+                cardIcon.style.backgroundImage = "url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"%23007bff\" d=\"M4 6h16v12H4z\"/><text x=\"12\" y=\"15\" text-anchor=\"middle\" fill=\"white\" font-size=\"8\">VISA</text></svg>')";
+            } else if (/^5[1-5]/.test(cleanNumber) || /^2[2-7]/.test(cleanNumber)) {
+                cardIcon.style.backgroundImage = "url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" fill=\"%23eb001b\" rx=\"2\"/><circle cx=\"9\" cy=\"12\" r=\"6\" fill=\"white\"/><circle cx=\"15\" cy=\"12\" r=\"6\" fill=\"white\"/><path d=\"M9 12h6\" stroke=\"%23eb001b\" stroke-width=\"2\"/></svg>')";
+            } else if (/^3[47]/.test(cleanNumber)) {
+                cardIcon.style.backgroundImage = "url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" fill=\"%230079be\" rx=\"2\"/><text x=\"12\" y=\"15\" text-anchor=\"middle\" fill=\"white\" font-size=\"6\">AMEX</text></svg>')";
+            } else {
+                cardIcon.style.backgroundImage = "none";
+            }
+        }
+
+        function setupFilePreview(inputId, previewId) {
+            const input = document.getElementById(inputId);
+            const preview = document.getElementById(previewId);
+            
+            input.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        preview.innerHTML = `<img src="${e.target.result}" alt="Preview">`;
+                        preview.style.display = 'block';
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    preview.style.display = 'none';
+                }
+            });
+        }
+
+        function updatePaymentAmounts() {
+            const totalAmount = document.getElementById('summaryTotal').textContent;
+            document.getElementById('gcashAmount').textContent = totalAmount;
+            document.getElementById('cashAmount').textContent = totalAmount;
+        }
+
+        function validatePaymentForm() {
+            const paymentMethod = document.getElementById('paymentMethod').value;
+            let isValid = true;
+            const errors = [];
+
+            // Clear previous errors
+            document.querySelectorAll('.input-error').forEach(el => el.classList.remove('input-error'));
+            document.getElementById('errorMessage').style.display = 'none';
+
+            if (!paymentMethod) {
+                errors.push('Please select a payment method.');
+                return false;
+            }
+
+            switch (paymentMethod) {
+                case 'credit-card':
+                case 'debit-card':
+                    const cardholderName = document.getElementById('cardholderName').value.trim();
+                    const cardNumber = document.getElementById('cardNumber').value.replace(/\s+/g, '');
+                    const expiryMonth = document.getElementById('expiryMonth').value;
+                    const expiryYear = document.getElementById('expiryYear').value;
+                    const cvv = document.getElementById('cvv').value.trim();
+                    const billingAddress = document.getElementById('billingAddress').value.trim();
+                    const zipCode = document.getElementById('zipCode').value.trim();
+
+                    if (!cardholderName) { errors.push('Cardholder name is required.'); document.getElementById('cardholderName').classList.add('input-error'); }
+                    if (cardNumber.length < 13 || cardNumber.length > 19) { errors.push('Invalid card number.'); document.getElementById('cardNumber').classList.add('input-error'); }
+                    if (!expiryMonth || !expiryYear) { errors.push('Expiry date is required.'); }
+                    if (cvv.length < 3 || cvv.length > 4) { errors.push('Invalid CVV.'); document.getElementById('cvv').classList.add('input-error'); }
+                    if (!billingAddress) { errors.push('Billing address is required.'); document.getElementById('billingAddress').classList.add('input-error'); }
+                    if (!zipCode) { errors.push('ZIP code is required.'); document.getElementById('zipCode').classList.add('input-error'); }
+                    break;
+
+                case 'bank-transfer':
+                    const bankName = document.getElementById('bankName').value;
+                    const accountName = document.getElementById('accountName').value.trim();
+                    const accountNumber = document.getElementById('accountNumber').value.trim();
+                    const referenceNumber = document.getElementById('referenceNumber').value.trim();
+                    const proofOfPayment = document.getElementById('proofOfPayment').files[0];
+
+                    if (!bankName) { errors.push('Please select your bank.'); document.getElementById('bankName').classList.add('input-error'); }
+                    if (!accountName) { errors.push('Account name is required.'); document.getElementById('accountName').classList.add('input-error'); }
+                    if (!accountNumber) { errors.push('Account number is required.'); document.getElementById('accountNumber').classList.add('input-error'); }
+                    if (!referenceNumber) { errors.push('Reference number is required.'); document.getElementById('referenceNumber').classList.add('input-error'); }
+                    if (!proofOfPayment) { errors.push('Please upload proof of payment.'); }
+                    break;
+
+                case 'gcash':
+                    const gcashNumber = document.getElementById('gcashNumber').value.trim();
+                    const gcashName = document.getElementById('gcashName').value.trim();
+                    const gcashReference = document.getElementById('gcashReference').value.trim();
+                    const gcashReceipt = document.getElementById('gcashReceipt').files[0];
+
+                    if (gcashNumber.length < 13) { errors.push('Valid GCash number is required.'); document.getElementById('gcashNumber').classList.add('input-error'); }
+                    if (!gcashName) { errors.push('Full name is required.'); document.getElementById('gcashName').classList.add('input-error'); }
+                    if (!gcashReference) { errors.push('Reference number is required.'); document.getElementById('gcashReference').classList.add('input-error'); }
+                    if (!gcashReceipt) { errors.push('Please upload receipt.'); }
+                    break;
+
+                case 'paypal':
+                    // PayPal validation would happen on their side
+                    break;
+
+                case 'cash':
+                    // No additional validation needed
+                    break;
+            }
+
+            if (errors.length > 0) {
+                document.getElementById('errorMessage').textContent = errors.join(' ');
+                document.getElementById('errorMessage').style.display = 'block';
+                isValid = false;
+            }
+
+            return isValid;
+        }
     </script>
 </body>
 </html>
