@@ -47,26 +47,6 @@ final-project(v1.0)/
         └── CampRiverside.jpg
 ```
 
----
-
-## ♿ Audit Compliance — Lighthouse Accessibility Score
-
-This project was audited using [Google Lighthouse](https://developer.chrome.com/docs/lighthouse/overview/) for accessibility compliance.
-
-| Score Range | Rating |
-|-------------|--------|
-| **95–100** | ✅ Excellent — Passes audit |
-| **90–94** | ✅ Good — Passes audit |
-| **75–89** | ⚠️ Acceptable — Passes audit |
-| **Below 75** | ❌ Failed audit |
-
-To run a Lighthouse audit:
-1. Open the page in Google Chrome.
-2. Open DevTools (`F12`) → **Lighthouse** tab.
-3. Select **Accessibility** and click **Analyze page load**.
-
----
-
 ## 🚀 How to Run
 
 This is a static HTML/CSS website — no server or build tools required.
